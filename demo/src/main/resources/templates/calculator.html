@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор</title>
+</head>
+<body>
+<h1>Калькулятор</h1>
+<form action="/calculate" method="post">
+    <input type="number" step="any" name="num1" placeholder="Первое число" required>
+    <input type="number" step="any" name="num2" placeholder="Второе число" required>
+    <select name="operation">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <button type="submit">Вычислить</button>
+</form>
+<a href="/"><button>Вернуться на главную</button></a>
+</body>
+</html>

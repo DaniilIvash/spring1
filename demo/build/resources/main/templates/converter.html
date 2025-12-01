@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Конвертер валют</title>
+</head>
+<body>
+<h1>Конвертер валют</h1>
+<form action="/convert" method="post">
+    <input type="number" step="any" name="amount" placeholder="Сумма" required>
+    <select name="fromCurrency">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="RUB">RUB</option>
+    </select>
+    <select name="toCurrency">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="RUB">RUB</option>
+    </select>
+    <button type="submit">Конвертировать</button>
+</form>
+<div th:if="${convertedAmount != null}">
+    <p>
+        <span th:text="${amount}"></span>
+        <span th:text="${fromCurrency}"></span> =
+        <span th:text="${convertedAmount}"></span>
+        <span th:text="${toCurrency}"></span>
+    </p>
+</div>
+<a href="/"><button>Вернуться на главную</button></a>
+</body>
+</html>
